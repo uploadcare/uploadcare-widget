@@ -9,7 +9,9 @@ import { MAX_SQUARE_SIDE } from './utils/canvas-size'
 import { getPrefixedCdnBaseSync } from '@uploadcare/cname-prefix/dist/sync'
 
 const TABS_CSS_REMOVED =
-  'uploadcare.tabsCss has no effect: custom CSS is no longer applied to the tabs of external sources.'
+  'uploadcare.tabsCss has no effect. Custom CSS for the tabs of external sources ' +
+  'was removed for security reasons: CSS passed to a tab could be used to read ' +
+  'the access token of a connected Google Drive account.'
 
 // settings
 var arrayOptions,
