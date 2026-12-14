@@ -8,7 +8,8 @@ import { isWindowDefined } from './utils/is-window-defined'
 import { MAX_SQUARE_SIDE } from './utils/canvas-size'
 import { getPrefixedCdnBaseSync } from '@uploadcare/cname-prefix/dist/sync'
 
-var indexOf = [].indexOf
+const TABS_CSS_REMOVED =
+  'uploadcare.tabsCss has no effect: custom CSS is no longer applied to the tabs of external sources.'
 
 // settings
 var arrayOptions,
@@ -487,23 +488,20 @@ const build = function (settings) {
 
 const waitForSettings = isWindowDefined() && $.Callbacks('once memory')
 
+// Remote tabs no longer take custom CSS. The methods stay, so pages that
+// call `uploadcare.tabsCss.addUrl()` or `addStyle()` keep working.
 const CssCollector = class CssCollector {
   constructor() {
     this.urls = []
     this.styles = []
   }
 
-  addUrl(url) {
-    if (!/^https?:\/\//i.test(url)) {
-      throw new Error('Embedded urls should be absolute. ' + url)
-    }
-    if (!(indexOf.call(this.urls, url) >= 0)) {
-      return this.urls.push(url)
-    }
+  addUrl() {
+    warnOnce(TABS_CSS_REMOVED)
   }
 
-  addStyle(style) {
-    return this.styles.push(style)
+  addStyle() {
+    warnOnce(TABS_CSS_REMOVED)
   }
 }
 

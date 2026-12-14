@@ -105,25 +105,7 @@ class RemoteTab {
       .addClass('uploadcare--tab__iframe')
       .appendTo(this.container)
       .on('load', () => {
-        var i, j, len, len1, ref, ref1, style, url
         this.iframe.css('opacity', '1')
-        ref = tabsCss.urls
-        for (i = 0, len = ref.length; i < len; i++) {
-          url = ref[i]
-          this.__sendMessage({
-            type: 'embed-css',
-            url: url
-          })
-        }
-
-        ref1 = tabsCss.styles
-        for (j = 0, len1 = ref1.length; j < len1; j++) {
-          style = ref1[j]
-          this.__sendMessage({
-            type: 'embed-css',
-            style: style
-          })
-        }
       })
 
     this.container.addClass('uploadcare--tab_remote')
