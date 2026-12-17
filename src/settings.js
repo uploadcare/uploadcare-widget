@@ -490,14 +490,6 @@ const TABS_CSS_REMOVED =
   'was removed for security reasons: CSS passed to a tab could be used to read ' +
   'the access token of a connected Google Drive account.'
 
-// The warning helpers read `window`, and `tabsCss` has to stay callable where
-// there is none: a page rendered on the server calls it there too.
-const warnTabsCssRemoved = () => {
-  if (isWindowDefined()) {
-    warnOnce(TABS_CSS_REMOVED)
-  }
-}
-
 // Remote tabs no longer take custom CSS. The methods and the two lists stay,
 // so pages that call `uploadcare.tabsCss.addUrl()` or `addStyle()`, or read
 // `urls` or `styles`, keep working. The lists are always empty.
@@ -508,11 +500,11 @@ const CssCollector = class CssCollector {
   }
 
   addUrl() {
-    warnTabsCssRemoved()
+    warnOnce(TABS_CSS_REMOVED)
   }
 
   addStyle() {
-    warnTabsCssRemoved()
+    warnOnce(TABS_CSS_REMOVED)
   }
 }
 
