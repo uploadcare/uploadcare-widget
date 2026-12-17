@@ -4,11 +4,8 @@ import { registerMessage, unregisterMessage } from '../../utils/messages'
 import { warn, warnOnce, debug } from '../../utils/warnings'
 import { getTopLevelOrigin, globRegexp } from '../../utils'
 import { UrlFile } from '../../files/url'
-import { CssCollector } from '../../settings'
 
 import { version } from '../../../package.json'
-
-const tabsCss = new CssCollector()
 
 const SOURCE_NAME_MAPPING = {
   gdrive: 'ngdrive'
@@ -207,4 +204,4 @@ class RemoteTab {
   }
 }
 
-export { RemoteTab, tabsCss }
+export { RemoteTab }

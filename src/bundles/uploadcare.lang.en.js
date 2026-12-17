@@ -6,7 +6,7 @@ import '../widget/accessibility'
 
 import { Circle } from '../ui/progress'
 
-import { tabsCss } from '../widget/tabs/remote-tab'
+import { tabsCss } from '../settings'
 import {
   initialize,
   SingleWidget,
