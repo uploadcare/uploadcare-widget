@@ -490,6 +490,14 @@ const build = function (settings) {
 
 const waitForSettings = isWindowDefined() && $.Callbacks('once memory')
 
+// The warning helpers read `window`, and `tabsCss` has to stay callable where
+// there is none: a page rendered on the server calls it there too.
+const warnTabsCssRemoved = () => {
+  if (isWindowDefined()) {
+    warnOnce(TABS_CSS_REMOVED)
+  }
+}
+
 // Remote tabs no longer take custom CSS. The methods stay, so pages that
 // call `uploadcare.tabsCss.addUrl()` or `addStyle()` keep working.
 const CssCollector = class CssCollector {
@@ -499,11 +507,11 @@ const CssCollector = class CssCollector {
   }
 
   addUrl() {
-    warnOnce(TABS_CSS_REMOVED)
+    warnTabsCssRemoved()
   }
 
   addStyle() {
-    warnOnce(TABS_CSS_REMOVED)
+    warnTabsCssRemoved()
   }
 }
 
