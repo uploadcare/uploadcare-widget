@@ -4,8 +4,17 @@ import commonjs from 'rollup-plugin-commonjs'
 import resolve from 'rollup-plugin-node-resolve'
 import { terser } from 'rollup-plugin-terser'
 import { string } from 'rollup-plugin-string'
-import replacement from 'rollup-plugin-module-replacement'
 import pkg from './package.json'
+
+// Makes `./all-locales` resolve to the English-only module.
+const enOnlyLocale = () => ({
+  name: 'en-only-locale',
+  resolveId(source) {
+    return source === './all-locales'
+      ? require.resolve('./src/locales/en-only-locale.js')
+      : null
+  }
+})
 
 const banner = (license) => ({
   renderChunk(source) {
@@ -33,15 +42,7 @@ const bundle = (input, output, options = {}) => ({
   external: options.includeJquery ? undefined : ['jquery'],
 
   plugins: [
-    options.enOnly &&
-      replacement({
-        entries: [
-          {
-            find: './all-locales',
-            replacement: require.resolve('./src/locales/en-only-locale.js')
-          }
-        ]
-      }),
+    options.enOnly && enOnlyLocale(),
 
     babel({
       exclude: 'node_modules/**',

@@ -8,8 +8,6 @@ import { isWindowDefined } from './utils/is-window-defined'
 import { MAX_SQUARE_SIDE } from './utils/canvas-size'
 import { getPrefixedCdnBaseSync } from '@uploadcare/cname-prefix/dist/sync'
 
-var indexOf = [].indexOf
-
 // settings
 var arrayOptions,
   constrainOptions,
@@ -487,25 +485,30 @@ const build = function (settings) {
 
 const waitForSettings = isWindowDefined() && $.Callbacks('once memory')
 
+const TABS_CSS_REMOVED =
+  'uploadcare.tabsCss has no effect. Custom CSS for the tabs of external sources ' +
+  'was removed for security reasons: CSS passed to a tab could be used to read ' +
+  'the access token of a connected Google Drive account.'
+
+// Remote tabs no longer take custom CSS. The methods and the two lists stay,
+// so pages that call `uploadcare.tabsCss.addUrl()` or `addStyle()`, or read
+// `urls` or `styles`, keep working. The lists are always empty.
 const CssCollector = class CssCollector {
   constructor() {
     this.urls = []
     this.styles = []
   }
 
-  addUrl(url) {
-    if (!/^https?:\/\//i.test(url)) {
-      throw new Error('Embedded urls should be absolute. ' + url)
-    }
-    if (!(indexOf.call(this.urls, url) >= 0)) {
-      return this.urls.push(url)
-    }
+  addUrl() {
+    warnOnce(TABS_CSS_REMOVED)
   }
 
-  addStyle(style) {
-    return this.styles.push(style)
+  addStyle() {
+    warnOnce(TABS_CSS_REMOVED)
   }
 }
+
+const tabsCss = new CssCollector()
 
 const emptyKeyText =
   '<div class="uploadcare--tab__content">\n<div class="uploadcare--text uploadcare--text_size_large uploadcare--tab__title">Hello!</div>\n<div class="uploadcare--text">Your <a class="uploadcare--link" href="https://uploadcare.com/dashboard/">public key</a> is not set.</div>\n<div class="uploadcare--text">Add this to the &lt;head&gt; tag to start uploading files:</div>\n<div class="uploadcare--text uploadcare--text_pre">&lt;script&gt;\nUPLOADCARE_PUBLIC_KEY = \'your_public_key\';\n&lt;/script&gt;</div>\n</div>'
@@ -518,5 +521,6 @@ export {
   build,
   common,
   waitForSettings,
-  CssCollector
+  CssCollector,
+  tabsCss
 }
