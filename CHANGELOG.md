@@ -1,3 +1,9 @@
+# [3.26.0](https://github.com/uploadcare/uploadcare-widget/compare/v3.25.3...v3.26.0) (2026-12-22)
+
+
+### Features
+
+* make tabsCss a no-op, external source tabs no longer take custom CSS ([#1020](https://github.com/uploadcare/uploadcare-widget/issues/1020)) ([054dc3b](https://github.com/uploadcare/uploadcare-widget/commit/054dc3b77c1783577bb1a858463a96f2def87f64))
 ## [3.25.3](https://github.com/uploadcare/uploadcare-widget/compare/v3.25.2...v3.25.3) (2026-10-08)
 
 
